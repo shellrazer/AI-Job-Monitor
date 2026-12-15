@@ -1,0 +1,1320 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Job Monitor Report</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+        "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+      margin: 0;
+      padding: 24px;
+      background: #f4f5f7;
+      color: #1a1a1a;
+      line-height: 1.45;
+    }
+    .wrap { max-width: 880px; margin: 0 auto; }
+    header.summary {
+      background: #fff;
+      border-radius: 10px;
+      padding: 20px 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 1px 3px rgba(0,0,0,.08);
+    }
+    header.summary h1 { margin: 0 0 4px; font-size: 20px; }
+    header.summary .subtitle { color: #555; font-size: 14px; margin: 0 0 12px; }
+    header.summary .meta { color: #777; font-size: 13px; }
+    .tier-counts { margin: 10px 0 0; padding: 0; list-style: none;
+      display: flex; flex-wrap: wrap; gap: 8px; }
+    .tier-counts li {
+      font-size: 13px; padding: 3px 10px; border-radius: 999px;
+      background: #eef0f3; color: #333;
+    }
+    .card {
+      background: #fff;
+      border-radius: 10px;
+      padding: 18px 22px;
+      margin-bottom: 16px;
+      box-shadow: 0 1px 3px rgba(0,0,0,.08);
+      border-left: 5px solid #c7ccd4;
+    }
+    .card--alert {
+      border-left-color: #d92d20;
+      background: #fff7f6;
+    }
+    .card h2 { margin: 0 0 4px; font-size: 17px; }
+    .card .company-line { color: #444; font-size: 14px; margin: 0 0 12px; }
+    .badge {
+      display: inline-block; font-size: 12px; font-weight: 600;
+      padding: 2px 9px; border-radius: 6px; margin-left: 8px;
+      vertical-align: middle; background: #e7eefc; color: #1747b8;
+    }
+    .badge--alert { background: #fde7e5; color: #b42318; }
+    dl.fields { margin: 0; display: grid; grid-template-columns: 180px 1fr;
+      gap: 4px 12px; font-size: 14px; }
+    dl.fields dt { color: #666; font-weight: 600; }
+    dl.fields dd { margin: 0; }
+    ul.reasons, ul.tips { margin: 4px 0 0; padding-left: 20px; }
+    ul.reasons li, ul.tips li { font-size: 14px; }
+    a { color: #1747b8; word-break: break-all; }
+    .empty { background: #fff; border-radius: 10px; padding: 24px;
+      text-align: center; color: #777; }
+    h2.section { margin: 26px 0 12px; font-size: 16px; color: #1a1a1a;
+      border-bottom: 2px solid #d6dae1; padding-bottom: 6px; }
+    .section-empty { font-size: 13px; color: #999; margin: 0 0 16px; }
+    .tabs {
+      display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px;
+      border-bottom: 2px solid #d6dae1;
+    }
+    .tab-btn {
+      appearance: none; border: 1px solid #d6dae1; border-bottom: none;
+      background: #eef0f3; color: #444; font: inherit; font-size: 14px;
+      font-weight: 600; cursor: pointer; padding: 9px 16px;
+      border-radius: 8px 8px 0 0; margin-bottom: -2px;
+    }
+    .tab-btn:hover { background: #e3e6ea; }
+    .tab-btn.is-active {
+      background: #fff; color: #1747b8; border-color: #d6dae1;
+      border-bottom: 2px solid #fff;
+    }
+    .tab-panel { display: none; }
+    .tab-panel.is-active { display: block; }
+    .stars { color: #e6a700; letter-spacing: 1px; }
+    .recruiter {
+      display: inline-block; font-size: 12px; font-weight: 600;
+      padding: 2px 9px; border-radius: 6px; margin-left: 8px;
+      vertical-align: middle; background: #fff3e0; color: #9a5b00;
+    }
+    footer { color: #999; font-size: 12px; text-align: center; margin-top: 24px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="summary">
+      <h1>职位监控报告 / Job Monitor Report</h1>
+      <p class="subtitle">31 roles</p>
+      <p class="meta">生成时间 / Generated: 2026-12-15 14:55
+        · 共 / Total: 31</p>
+      <ul class="tier-counts">
+        
+          <li>A: 2</li>
+        
+          <li>B: 11</li>
+        
+          <li>C: 18</li>
+        
+      </ul>
+    </header>
+
+    
+
+    
+    <div class="tabs" role="tablist">
+      
+        <button type="button" class="tab-btn is-active"
+          role="tab" aria-controls="tab-panel-1"
+          aria-selected="true"
+          data-tab-target="tab-panel-1">
+          优选公司 / Preferred Companies (6)
+        </button>
+      
+        <button type="button" class="tab-btn"
+          role="tab" aria-controls="tab-panel-2"
+          aria-selected="false"
+          data-tab-target="tab-panel-2">
+          综合推荐 / NSW & Remote Picks (25)
+        </button>
+      
+    </div>
+    
+
+    
+      <section class="tab-panel is-active"
+        id="tab-panel-1" role="tabpanel">
+      <h2 class="section">优选公司 / Preferred Companies (6)</h2>
+      
+        
+        
+        <article class="card card--alert">
+          <h2>
+            Quality, Technical & Food Safety Manager
+            
+              <span class="badge badge--alert">A</span>
+            
+            <span class="badge badge--alert">强烈推荐 / Strong</span>
+          </h2>
+          <p class="company-line">Suntory Oceania</p>
+          <dl class="fields">
+            <dt>职位 / Title</dt><dd>Quality, Technical & Food Safety Manager</dd>
+            <dt>公司 / Company</dt><dd>Suntory Oceania</dd>
+            <dt>评分 / Rating</dt><dd><span class="stars">★★★★☆ (4/5)</span></dd>
+            <dt>地点 / Location</dt><dd>—</dd>
+            <dt>薪资 / Salary</dt><dd>Not disclosed / 未披露</dd>
+            <dt>来源 / Source</dt><dd>official_ats</dd>
+            <dt>发布日期 / Posted</dt><dd>—</dd>
+            <dt>申请链接 / Apply</dt><dd><a href="https://careers.suntorybeverageandfood.com/job/Toledo-Quality%2C-Technical-&-Food-Safety-Manager-45007/1354909655/">https://careers.suntorybeverageandfood.com/job/Toledo-Quality%2C-Technical-&-Food-Safety-Manager-45007/1354909655/</a></dd>
+            <dt>Final score</dt><dd>74.2</dd>
+            <dt>优先级 / Priority</dt><dd>A</dd>
+            <dt>匹配原因 / Match reasons</dt>
+            <dd>
+              
+                <ul class="reasons"><li>High-fit seniority: food safety quality manager</li><li>Tier-1 target company</li><li>Food-safety certification scope (HACCP/FSSC/BRC/SQF)</li></ul>
+              
+            </dd>
+            <dt>简历建议 / Resume tips</dt>
+            <dd>
+              
+                <ul class="tips"><li>Lead with FSSC 22000, HACCP, audit readiness</li></ul>
+              
+            </dd>
+          </dl>
+        </article>
+      
+        
+        
+        <article class="card card--alert">
+          <h2>
+            Quality & Food Safety Technologist - Fixed Term Contract
+            
+              <span class="badge badge--alert">B</span>
+            
+            <span class="badge badge--alert">强烈推荐 / Strong</span>
+          </h2>
+          <p class="company-line">Mars Australia · Wyong, New South Wales</p>
+          <dl class="fields">
+            <dt>职位 / Title</dt><dd>Quality & Food Safety Technologist - Fixed Term Contract</dd>
+            <dt>公司 / Company</dt><dd>Mars Australia</dd>
+            <dt>评分 / Rating</dt><dd><span class="stars">★★★★★ (5/5)</span></dd>
+            <dt>地点 / Location</dt><dd>Wyong, New South Wales</dd>
+            <dt>薪资 / Salary</dt><dd>Not disclosed / 未披露</dd>
+            <dt>来源 / Source</dt><dd>official_ats</dd>
+            <dt>发布日期 / Posted</dt><dd>2026-10-12</dd>
+            <dt>申请链接 / Apply</dt><dd><a href="https://mars.wd3.myworkdayjobs.com/en-US/External/job/AUS-New-South-Wales-Wyong/Quality---Food-Safety-Technologist---Fixed-Term-Contract_R171987-2/apply">https://mars.wd3.myworkdayjobs.com/en-US/External/job/AUS-New-South-Wales-Wyong/Quality---Food-Safety-Technologist---Fixed-Term-Contract_R171987-2/apply</a></dd>
+            <dt>Final score</dt><dd>56.5</dd>
+            <dt>优先级 / Priority</dt><dd>B</dd>
+            <dt>匹配原因 / Match reasons</dt>
+            <dd>
+              
+                <ul class="reasons"><li>Tier-1 target company</li><li>Located in Sydney / NSW (preferred region)</li><li>Food-safety certification scope (HACCP/FSSC/BRC/SQF)</li></ul>
+              
+            </dd>
+            <dt>简历建议 / Resume tips</dt>
+            <dd>
+              
+                <ul class="tips"><li>Lead with FSSC 22000, HACCP, audit readiness</li><li>Surface regulatory/compliance and labelling experience</li></ul>
+              
+            </dd>
+          </dl>
+        </article>
+      
+        
+        
+        <article class="card card--alert">
+          <h2>
+            Quality Compliance Coordinator
+            
+              <span class="badge badge--alert">C</span>
+            
+            <span class="badge badge--alert">强烈推荐 / Strong</span>
+          </h2>
+          <p class="company-line">Nestlé Australia · Smithtown, NSW, AU, 2440</p>
+          <dl class="fields">
+            <dt>职位 / Title</dt><dd>Quality Compliance Coordinator</dd>
+            <dt>公司 / Company</dt><dd>Nestlé Australia</dd>
+            <dt>评分 / Rating</dt><dd><span class="stars">★★★☆☆ (3/5)</span></dd>
+            <dt>地点 / Location</dt><dd>Smithtown, NSW, AU, 2440</dd>
+            <dt>薪资 / Salary</dt><dd>Not disclosed / 未披露</dd>
+            <dt>来源 / Source</dt><dd>official_ats</dd>
+            <dt>发布日期 / Posted</dt><dd>2026-11-26</dd>
+            <dt>申请链接 / Apply</dt><dd><a href="https://jobdetails.nestle.com/job/Smithtown-Quality-Compliance-Coordinator-NSW-2440/1460847633/">https://jobdetails.nestle.com/job/Smithtown-Quality-Compliance-Coordinator-NSW-2440/1460847633/</a></dd>
+            <dt>Final score</dt><dd>47.5</dd>
+            <dt>优先级 / Priority</dt><dd>C</dd>
+            <dt>匹配原因 / Match reasons</dt>
+            <dd>
+              
+                <ul class="reasons"><li>Tier-1 target company</li><li>Located in Sydney / NSW (preferred region)</li></ul>
+              
+            </dd>
+            <dt>简历建议 / Resume tips</dt>
+            <dd>
+              
+                <ul class="tips"><li>Surface regulatory/compliance and labelling experience</li></ul>
+              
+            </dd>
+          </dl>
+        </article>
+      
+        
+        
+        <article class="card card--alert">
+          <h2>
+            Quality Coordinator
+            
+              <span class="badge badge--alert">C</span>
+            
+            <span class="badge badge--alert">强烈推荐 / Strong</span>
+          </h2>
+          <p class="company-line">Bega Group · Bega</p>
+          <dl class="fields">
+            <dt>职位 / Title</dt><dd>Quality Coordinator</dd>
+            <dt>公司 / Company</dt><dd>Bega Group</dd>
+            <dt>评分 / Rating</dt><dd><span class="stars">★★★★☆ (4/5)</span></dd>
+            <dt>地点 / Location</dt><dd>Bega</dd>
+            <dt>薪资 / Salary</dt><dd>Not disclosed / 未披露</dd>
+            <dt>来源 / Source</dt><dd>official_ats</dd>
+            <dt>发布日期 / Posted</dt><dd>2026-12-07</dd>
+            <dt>申请链接 / Apply</dt><dd><a href="https://begacheese.wd3.myworkdayjobs.com/en-US/Bega_Careers/job/Bega/Quality-Coordinator_JR-8090">https://begacheese.wd3.myworkdayjobs.com/en-US/Bega_Careers/job/Bega/Quality-Coordinator_JR-8090</a></dd>
+            <dt>Final score</dt><dd>47.0</dd>
+            <dt>优先级 / Priority</dt><dd>C</dd>
+            <dt>匹配原因 / Match reasons</dt>
+            <dd>
+              
+                <ul class="reasons"><li>Tier-1 target company</li><li>Located in Sydney / NSW (preferred region)</li></ul>
+              
+            </dd>
+            <dt>简历建议 / Resume tips</dt>
+            <dd>
+              
+                <ul class="tips"><li>Tailor the summary to senior food-quality leadership outcomes</li></ul>
+              
+            </dd>
+          </dl>
+        </article>
+      
+        
+        
+        <article class="card card--alert">
+          <h2>
+            Quality Systems Coordinator
+            
+              <span class="badge badge--alert">C</span>
+            
+            <span class="badge badge--alert">强烈推荐 / Strong</span>
+          </h2>
+          <p class="company-line">Suntory Oceania</p>
+          <dl class="fields">
+            <dt>职位 / Title</dt><dd>Quality Systems Coordinator</dd>
+            <dt>公司 / Company</dt><dd>Suntory Oceania</dd>
+            <dt>评分 / Rating</dt><dd><span class="stars">★★★★☆ (4/5)</span></dd>
+            <dt>地点 / Location</dt><dd>—</dd>
+            <dt>薪资 / Salary</dt><dd>Not disclosed / 未披露</dd>
+            <dt>来源 / Source</dt><dd>official_ats</dd>
+            <dt>发布日期 / Posted</dt><dd>—</dd>
+            <dt>申请链接 / Apply</dt><dd><a href="https://careers.suntorybeverageandfood.com/job/Ipswich-Quality-Systems-Coordinator-4310/1377579655/">https://careers.suntorybeverageandfood.com/job/Ipswich-Quality-Systems-Coordinator-4310/1377579655/</a></dd>
+            <dt>Final score</dt><dd>42.2</dd>
+            <dt>优先级 / Priority</dt><dd>C</dd>
+            <dt>匹配原因 / Match reasons</dt>
+            <dd>
+              
+                <ul class="reasons"><li>Tier-1 target company</li></ul>
+              
+            </dd>
+            <dt>简历建议 / Resume tips</dt>
+            <dd>
+              
+                <ul class="tips"><li>Tailor the summary to senior food-quality leadership outcomes</li></ul>
+              
+            </dd>
+          </dl>
+        </article>
+      
+        
+        
+        <article class="card card--alert">
+          <h2>
+            Consumer Quality Co-ordinator
+            
+              <span class="badge badge--alert">C</span>
+            
+            <span class="badge badge--alert">强烈推荐 / Strong</span>
+          </h2>
+          <p class="company-line">Nestlé Australia · Smithtown, NSW, AU, 2440</p>
+          <dl class="fields">
+            <dt>职位 / Title</dt><dd>Consumer Quality Co-ordinator</dd>
+            <dt>公司 / Company</dt><dd>Nestlé Australia</dd>
+            <dt>评分 / Rating</dt><dd><span class="stars">★★★☆☆ (3/5)</span></dd>
+            <dt>地点 / Location</dt><dd>Smithtown, NSW, AU, 2440</dd>
+            <dt>薪资 / Salary</dt><dd>Not disclosed / 未披露</dd>
+            <dt>来源 / Source</dt><dd>official_ats</dd>
+            <dt>发布日期 / Posted</dt><dd>2026-11-25</dd>
+            <dt>申请链接 / Apply</dt><dd><a href="https://jobdetails.nestle.com/job/Smithtown-Consumer-Quality-Co-ordinator-NSW-2440/1460845133/">https://jobdetails.nestle.com/job/Smithtown-Consumer-Quality-Co-ordinator-NSW-2440/1460845133/</a></dd>
+            <dt>Final score</dt><dd>40.8</dd>
+            <dt>优先级 / Priority</dt><dd>C</dd>
+            <dt>匹配原因 / Match reasons</dt>
+            <dd>
+              
+                <ul class="reasons"><li>Tier-1 target company</li><li>Located in Sydney / NSW (preferred region)</li></ul>
+              
+            </dd>
+            <dt>简历建议 / Resume tips</dt>
+            <dd>
+              
+                <ul class="tips"><li>Tailor the summary to senior food-quality leadership outcomes</li></ul>
+              
+            </dd>
+          </dl>
+        </article>
+      
+      </section>
+    
+      <section class="tab-panel"
+        id="tab-panel-2" role="tabpanel">
+      <h2 class="section">综合推荐 / NSW & Remote Picks (25)</h2>
+      
+        
+        
+        <article class="card card--alert">
+          <h2>
+            Sr Manager, Food Safety & Quality Systems
+            
+              <span class="badge badge--alert">A</span>
+            
+            <span class="badge badge--alert">强烈推荐 / Strong</span>
+          </h2>
+          <p class="company-line">McDonald's · Thornleigh, New South Wales, Australia</p>
+          <dl class="fields">
+            <dt>职位 / Title</dt><dd>Sr Manager, Food Safety & Quality Systems</dd>
+            <dt>公司 / Company</dt><dd>McDonald's</dd>
+            <dt>评分 / Rating</dt><dd><span class="stars">★★★☆☆ (3/5)</span></dd>
+            <dt>地点 / Location</dt><dd>Thornleigh, New South Wales, Australia</dd>
+            <dt>薪资 / Salary</dt><dd>Not disclosed / 未披露</dd>
+            <dt>来源 / Source</dt><dd>linkedin</dd>
+            <dt>发布日期 / Posted</dt><dd>2026-11-19</dd>
+            <dt>申请链接 / Apply</dt><dd><a href="https://au.linkedin.com/jobs/view/sr-manager-food-safety-quality-systems-at-mcdonald-s-4491371535">https://au.linkedin.com/jobs/view/sr-manager-food-safety-quality-systems-at-mcdonald-s-4491371535</a></dd>
+            <dt>Final score</dt><dd>71.8</dd>
+            <dt>优先级 / Priority</dt><dd>A</dd>
+            <dt>匹配原因 / Match reasons</dt>
+            <dd>
+              
+                <ul class="reasons"><li>High-fit seniority: food safety quality manager</li><li>Tier-1 target company</li><li>Located in Sydney / NSW (preferred region)</li><li>Food-safety certification scope (HACCP/FSSC/BRC/SQF)</li></ul>
+              
+            </dd>
+            <dt>简历建议 / Resume tips</dt>
+            <dd>
+              
+                <ul class="tips"><li>Lead with FSSC 22000, HACCP, audit readiness</li></ul>
+              
+            </dd>
+          </dl>
+        </article>
+      
+        
+        
+        <article class="card card--alert">
+          <h2>
+            Senior Manager - Quality, Compliance and People
+            
+              <span class="badge badge--alert">B</span>
+            
+            <span class="badge badge--alert">强烈推荐 / Strong</span>
+          </h2>
+          <p class="company-line">Valmar Support Services Ltd · Tumut, New South Wales, Australia</p>
+          <dl class="fields">
+            <dt>职位 / Title</dt><dd>Senior Manager - Quality, Compliance and People</dd>
+            <dt>公司 / Company</dt><dd>Valmar Support Services Ltd</dd>
+            <dt>评分 / Rating</dt><dd><span class="stars">★★★☆☆ (3/5)</span></dd>
+            <dt>地点 / Location</dt><dd>Tumut, New South Wales, Australia</dd>
+            <dt>薪资 / Salary</dt><dd>Not disclosed / 未披露</dd>
+            <dt>来源 / Source</dt><dd>linkedin</dd>
+            <dt>发布日期 / Posted</dt><dd>2026-09-23</dd>
+            <dt>申请链接 / Apply</dt><dd><a href="https://au.linkedin.com/jobs/view/senior-manager-quality-compliance-and-people-at-valmar-support-services-ltd-4470691972">https://au.linkedin.com/jobs/view/senior-manager-quality-compliance-and-people-at-valmar-support-services-ltd-4470691972</a></dd>
+            <dt>Final score</dt><dd>63.6</dd>
+            <dt>优先级 / Priority</dt><dd>B</dd>
+            <dt>匹配原因 / Match reasons</dt>
+            <dd>
+              
+                <ul class="reasons"><li>High-fit seniority: senior quality manager</li><li>Tier-1 target company</li><li>Located in Sydney / NSW (preferred region)</li></ul>
+              
+            </dd>
+            <dt>简历建议 / Resume tips</dt>
+            <dd>
+              
+                <ul class="tips"><li>Surface regulatory/compliance and labelling experience</li></ul>
+              
+            </dd>
+          </dl>
+        </article>
+      
+        
+        
+        <article class="card card--alert">
+          <h2>
+            Senior Manager, Curriculum and Quality Assurance Services
+            
+              <span class="badge badge--alert">B</span>
+            
+            <span class="badge badge--alert">强烈推荐 / Strong</span>
+          </h2>
+          <p class="company-line">University of Sydney · Sydney, New South Wales, Australia</p>
+          <dl class="fields">
+            <dt>职位 / Title</dt><dd>Senior Manager, Curriculum and Quality Assurance Services</dd>
+            <dt>公司 / Company</dt><dd>University of Sydney</dd>
+            <dt>评分 / Rating</dt><dd><span class="stars">★★★☆☆ (3/5)</span></dd>
+            <dt>地点 / Location</dt><dd>Sydney, New South Wales, Australia</dd>
+            <dt>薪资 / Salary</dt><dd>Not disclosed / 未披露</dd>
+            <dt>来源 / Source</dt><dd>linkedin</dd>
+            <dt>发布日期 / Posted</dt><dd>2026-11-23</dd>
+            <dt>申请链接 / Apply</dt><dd><a href="https://au.linkedin.com/jobs/view/senior-manager-curriculum-and-quality-assurance-services-at-university-of-sydney-4492665369">https://au.linkedin.com/jobs/view/senior-manager-curriculum-and-quality-assurance-services-at-university-of-sydney-4492665369</a></dd>
+            <dt>Final score</dt><dd>61.6</dd>
+            <dt>优先级 / Priority</dt><dd>B</dd>
+            <dt>匹配原因 / Match reasons</dt>
+            <dd>
+              
+                <ul class="reasons"><li>High-fit seniority: senior quality manager</li><li>Tier-1 target company</li><li>Located in Sydney / NSW (preferred region)</li></ul>
+              
+            </dd>
+            <dt>简历建议 / Resume tips</dt>
+            <dd>
+              
+                <ul class="tips"><li>Tailor the summary to senior food-quality leadership outcomes</li></ul>
+              
+            </dd>
+          </dl>
+        </article>
+      
+        
+        
+        <article class="card card--alert">
+          <h2>
+            Regulatory Affairs Manager
+            
+              <span class="badge badge--alert">B</span>
+            
+            <span class="badge badge--alert">强烈推荐 / Strong</span>
+          </h2>
+          <p class="company-line">Herbs of Gold · Mascot, New South Wales, Australia</p>
+          <dl class="fields">
+            <dt>职位 / Title</dt><dd>Regulatory Affairs Manager</dd>
+            <dt>公司 / Company</dt><dd>Herbs of Gold</dd>
+            <dt>评分 / Rating</dt><dd><span class="stars">★★★☆☆ (3/5)</span></dd>
+            <dt>地点 / Location</dt><dd>Mascot, New South Wales, Australia</dd>
+            <dt>薪资 / Salary</dt><dd>Not disclosed / 未披露</dd>
+            <dt>来源 / Source</dt><dd>linkedin</dd>
+            <dt>发布日期 / Posted</dt><dd>2026-11-12</dd>
+            <dt>申请链接 / Apply</dt><dd><a href="https://au.linkedin.com/jobs/view/regulatory-affairs-manager-at-herbs-of-gold-4500134968">https://au.linkedin.com/jobs/view/regulatory-affairs-manager-at-herbs-of-gold-4500134968</a></dd>
+            <dt>Final score</dt><dd>57.9</dd>
+            <dt>优先级 / Priority</dt><dd>B</dd>
+            <dt>匹配原因 / Match reasons</dt>
+            <dd>
+              
+                <ul class="reasons"><li>Tier-1 target company</li><li>Located in Sydney / NSW (preferred region)</li></ul>
+              
+            </dd>
+            <dt>简历建议 / Resume tips</dt>
+            <dd>
+              
+                <ul class="tips"><li>Surface regulatory/compliance and labelling experience</li></ul>
+              
+            </dd>
+          </dl>
+        </article>
+      
+        
+        
+        <article class="card card--alert">
+          <h2>
+            Quality Assurance Manager
+            
+              <span class="badge badge--alert">B</span>
+            
+            <span class="badge badge--alert">强烈推荐 / Strong</span>
+          </h2>
+          <p class="company-line">Bielby Holdings · North Sydney, New South Wales, Australia</p>
+          <dl class="fields">
+            <dt>职位 / Title</dt><dd>Quality Assurance Manager</dd>
+            <dt>公司 / Company</dt><dd>Bielby Holdings</dd>
+            <dt>评分 / Rating</dt><dd><span class="stars">★★★☆☆ (3/5)</span></dd>
+            <dt>地点 / Location</dt><dd>North Sydney, New South Wales, Australia</dd>
+            <dt>薪资 / Salary</dt><dd>Not disclosed / 未披露</dd>
+            <dt>来源 / Source</dt><dd>linkedin</dd>
+            <dt>发布日期 / Posted</dt><dd>2026-07-12</dd>
+            <dt>申请链接 / Apply</dt><dd><a href="https://au.linkedin.com/jobs/view/quality-assurance-manager-at-bielby-holdings-4498649895">https://au.linkedin.com/jobs/view/quality-assurance-manager-at-bielby-holdings-4498649895</a></dd>
+            <dt>Final score</dt><dd>55.2</dd>
+            <dt>优先级 / Priority</dt><dd>B</dd>
+            <dt>匹配原因 / Match reasons</dt>
+            <dd>
+              
+                <ul class="reasons"><li>Tier-1 target company</li><li>Located in Sydney / NSW (preferred region)</li></ul>
+              
+            </dd>
+            <dt>简历建议 / Resume tips</dt>
+            <dd>
+              
+                <ul class="tips"><li>Tailor the summary to senior food-quality leadership outcomes</li></ul>
+              
+            </dd>
+          </dl>
+        </article>
+      
+        
+        
+        <article class="card card--alert">
+          <h2>
+            Laboratory Quality Manager
+            
+              <span class="badge badge--alert">B</span>
+            
+            <span class="badge badge--alert">强烈推荐 / Strong</span>
+          </h2>
+          <p class="company-line">Macquarie Geotechnical · Lidcombe, New South Wales, Australia</p>
+          <dl class="fields">
+            <dt>职位 / Title</dt><dd>Laboratory Quality Manager</dd>
+            <dt>公司 / Company</dt><dd>Macquarie Geotechnical</dd>
+            <dt>评分 / Rating</dt><dd><span class="stars">★★★☆☆ (3/5)</span></dd>
+            <dt>地点 / Location</dt><dd>Lidcombe, New South Wales, Australia</dd>
+            <dt>薪资 / Salary</dt><dd>Not disclosed / 未披露</dd>
+            <dt>来源 / Source</dt><dd>linkedin</dd>
+            <dt>发布日期 / Posted</dt><dd>2026-03-12</dd>
+            <dt>申请链接 / Apply</dt><dd><a href="https://au.linkedin.com/jobs/view/laboratory-quality-manager-at-macquarie-geotechnical-4496988614">https://au.linkedin.com/jobs/view/laboratory-quality-manager-at-macquarie-geotechnical-4496988614</a></dd>
+            <dt>Final score</dt><dd>55.2</dd>
+            <dt>优先级 / Priority</dt><dd>B</dd>
+            <dt>匹配原因 / Match reasons</dt>
+            <dd>
+              
+                <ul class="reasons"><li>Tier-1 target company</li><li>Located in Sydney / NSW (preferred region)</li><li>Site leadership / quality systems ownership</li></ul>
+              
+            </dd>
+            <dt>简历建议 / Resume tips</dt>
+            <dd>
+              
+                <ul class="tips"><li>Highlight Bunge QFS lab management</li></ul>
+              
+            </dd>
+          </dl>
+        </article>
+      
+        
+        
+        <article class="card card--alert">
+          <h2>
+            Quality Manager
+            
+              <span class="badge badge--alert">B</span>
+            
+            <span class="badge badge--alert">强烈推荐 / Strong</span>
+          </h2>
+          <p class="company-line">mexec · Sydney, New South Wales, Australia</p>
+          <dl class="fields">
+            <dt>职位 / Title</dt><dd>Quality Manager</dd>
+            <dt>公司 / Company</dt><dd>mexec</dd>
+            <dt>评分 / Rating</dt><dd><span class="stars">★★★☆☆ (3/5)</span></dd>
+            <dt>地点 / Location</dt><dd>Sydney, New South Wales, Australia</dd>
+            <dt>薪资 / Salary</dt><dd>Not disclosed / 未披露</dd>
+            <dt>来源 / Source</dt><dd>linkedin</dd>
+            <dt>发布日期 / Posted</dt><dd>2026-11-16</dd>
+            <dt>申请链接 / Apply</dt><dd><a href="https://au.linkedin.com/jobs/view/quality-manager-at-mexec-4491288172">https://au.linkedin.com/jobs/view/quality-manager-at-mexec-4491288172</a></dd>
+            <dt>Final score</dt><dd>54.5</dd>
+            <dt>优先级 / Priority</dt><dd>B</dd>
+            <dt>匹配原因 / Match reasons</dt>
+            <dd>
+              
+                <ul class="reasons"><li>Tier-1 target company</li><li>Located in Sydney / NSW (preferred region)</li><li>Site leadership / quality systems ownership</li></ul>
+              
+            </dd>
+            <dt>简历建议 / Resume tips</dt>
+            <dd>
+              
+                <ul class="tips"><li>Tailor the summary to senior food-quality leadership outcomes</li></ul>
+              
+            </dd>
+          </dl>
+        </article>
+      
+        
+        
+        <article class="card card--alert">
+          <h2>
+            Quality Manager
+            
+              <span class="badge badge--alert">B</span>
+            
+            <span class="badge badge--alert">强烈推荐 / Strong</span>
+          </h2>
+          <p class="company-line">RM Watson Pty Ltd · Greater Sydney Area</p>
+          <dl class="fields">
+            <dt>职位 / Title</dt><dd>Quality Manager</dd>
+            <dt>公司 / Company</dt><dd>RM Watson Pty Ltd</dd>
+            <dt>评分 / Rating</dt><dd><span class="stars">★★★☆☆ (3/5)</span></dd>
+            <dt>地点 / Location</dt><dd>Greater Sydney Area</dd>
+            <dt>薪资 / Salary</dt><dd>Not disclosed / 未披露</dd>
+            <dt>来源 / Source</dt><dd>linkedin</dd>
+            <dt>发布日期 / Posted</dt><dd>2026-11-20</dd>
+            <dt>申请链接 / Apply</dt><dd><a href="https://au.linkedin.com/jobs/view/quality-manager-at-rm-watson-pty-ltd-4492531369">https://au.linkedin.com/jobs/view/quality-manager-at-rm-watson-pty-ltd-4492531369</a></dd>
+            <dt>Final score</dt><dd>54.5</dd>
+            <dt>优先级 / Priority</dt><dd>B</dd>
+            <dt>匹配原因 / Match reasons</dt>
+            <dd>
+              
+                <ul class="reasons"><li>Tier-1 target company</li><li>Located in Sydney / NSW (preferred region)</li><li>Site leadership / quality systems ownership</li></ul>
+              
+            </dd>
+            <dt>简历建议 / Resume tips</dt>
+            <dd>
+              
+                <ul class="tips"><li>Tailor the summary to senior food-quality leadership outcomes</li></ul>
+              
+            </dd>
+          </dl>
+        </article>
+      
+        
+        
+        <article class="card card--alert">
+          <h2>
+            Quality Manager
+            
+              <span class="badge badge--alert">B</span>
+            
+            <span class="badge badge--alert">强烈推荐 / Strong</span>
+          </h2>
+          <p class="company-line">Arcadis · Sydney, New South Wales, Australia</p>
+          <dl class="fields">
+            <dt>职位 / Title</dt><dd>Quality Manager</dd>
+            <dt>公司 / Company</dt><dd>Arcadis</dd>
+            <dt>评分 / Rating</dt><dd><span class="stars">★★★☆☆ (3/5)</span></dd>
+            <dt>地点 / Location</dt><dd>Sydney, New South Wales, Australia</dd>
+            <dt>薪资 / Salary</dt><dd>Not disclosed / 未披露</dd>
+            <dt>来源 / Source</dt><dd>linkedin</dd>
+            <dt>发布日期 / Posted</dt><dd>2026-11-30</dd>
+            <dt>申请链接 / Apply</dt><dd><a href="https://au.linkedin.com/jobs/view/quality-manager-at-arcadis-4451221515">https://au.linkedin.com/jobs/view/quality-manager-at-arcadis-4451221515</a></dd>
+            <dt>Final score</dt><dd>54.5</dd>
+            <dt>优先级 / Priority</dt><dd>B</dd>
+            <dt>匹配原因 / Match reasons</dt>
+            <dd>
+              
+                <ul class="reasons"><li>Tier-1 target company</li><li>Located in Sydney / NSW (preferred region)</li><li>Site leadership / quality systems ownership</li></ul>
+              
+            </dd>
+            <dt>简历建议 / Resume tips</dt>
+            <dd>
+              
+                <ul class="tips"><li>Tailor the summary to senior food-quality leadership outcomes</li></ul>
+              
+            </dd>
+          </dl>
+        </article>
+      
+        
+        
+        <article class="card card--alert">
+          <h2>
+            Quality Control Manager
+            
+              <span class="badge badge--alert">B</span>
+            
+            <span class="badge badge--alert">强烈推荐 / Strong</span>
+          </h2>
+          <p class="company-line">ManufacturingEzyFind.co.za · Terminals Pty Ltd, New South Wales, Australia</p>
+          <dl class="fields">
+            <dt>职位 / Title</dt><dd>Quality Control Manager</dd>
+            <dt>公司 / Company</dt><dd>ManufacturingEzyFind.co.za</dd>
+            <dt>评分 / Rating</dt><dd><span class="stars">★★★☆☆ (3/5)</span></dd>
+            <dt>地点 / Location</dt><dd>Terminals Pty Ltd, New South Wales, Australia</dd>
+            <dt>薪资 / Salary</dt><dd>Not disclosed / 未披露</dd>
+            <dt>来源 / Source</dt><dd>linkedin</dd>
+            <dt>发布日期 / Posted</dt><dd>2026-07-23</dd>
+            <dt>申请链接 / Apply</dt><dd><a href="https://au.linkedin.com/jobs/view/quality-control-manager-at-manufacturingezyfind-co-za-4444459263">https://au.linkedin.com/jobs/view/quality-control-manager-at-manufacturingezyfind-co-za-4444459263</a></dd>
+            <dt>Final score</dt><dd>53.7</dd>
+            <dt>优先级 / Priority</dt><dd>B</dd>
+            <dt>匹配原因 / Match reasons</dt>
+            <dd>
+              
+                <ul class="reasons"><li>Tier-1 target company</li><li>Located in Sydney / NSW (preferred region)</li></ul>
+              
+            </dd>
+            <dt>简历建议 / Resume tips</dt>
+            <dd>
+              
+                <ul class="tips"><li>Tailor the summary to senior food-quality leadership outcomes</li></ul>
+              
+            </dd>
+          </dl>
+        </article>
+      
+        
+        
+        <article class="card card--alert">
+          <h2>
+            Contracts Manager- Supply Chain & Quality
+            
+              <span class="badge badge--alert">B</span>
+            
+            <span class="badge badge--alert">强烈推荐 / Strong</span>
+          </h2>
+          <p class="company-line">Fantastic Furniture · Chullora, New South Wales, Australia</p>
+          <dl class="fields">
+            <dt>职位 / Title</dt><dd>Contracts Manager- Supply Chain & Quality</dd>
+            <dt>公司 / Company</dt><dd>Fantastic Furniture</dd>
+            <dt>评分 / Rating</dt><dd><span class="stars">★★★☆☆ (3/5)</span></dd>
+            <dt>地点 / Location</dt><dd>Chullora, New South Wales, Australia</dd>
+            <dt>薪资 / Salary</dt><dd>Not disclosed / 未披露</dd>
+            <dt>来源 / Source</dt><dd>linkedin</dd>
+            <dt>发布日期 / Posted</dt><dd>2026-10-12</dd>
+            <dt>申请链接 / Apply</dt><dd><a href="https://au.linkedin.com/jobs/view/contracts-manager-supply-chain-quality-at-fantastic-furniture-4495072504">https://au.linkedin.com/jobs/view/contracts-manager-supply-chain-quality-at-fantastic-furniture-4495072504</a></dd>
+            <dt>Final score</dt><dd>51.9</dd>
+            <dt>优先级 / Priority</dt><dd>B</dd>
+            <dt>匹配原因 / Match reasons</dt>
+            <dd>
+              
+                <ul class="reasons"><li>Tier-1 target company</li><li>Located in Sydney / NSW (preferred region)</li></ul>
+              
+            </dd>
+            <dt>简历建议 / Resume tips</dt>
+            <dd>
+              
+                <ul class="tips"><li>Tailor the summary to senior food-quality leadership outcomes</li></ul>
+              
+            </dd>
+          </dl>
+        </article>
+      
+        
+        
+        <article class="card card--alert">
+          <h2>
+            Manager, Electrophysiology & Neurovascular (EP/NV) Commercial Quality, ANZ
+            
+              <span class="badge badge--alert">C</span>
+            
+            <span class="badge badge--alert">强烈推荐 / Strong</span>
+          </h2>
+          <p class="company-line">Johnson & Johnson MedTech · North Ryde, New South Wales, Australia</p>
+          <dl class="fields">
+            <dt>职位 / Title</dt><dd>Manager, Electrophysiology & Neurovascular (EP/NV) Commercial Quality, ANZ</dd>
+            <dt>公司 / Company</dt><dd>Johnson & Johnson MedTech</dd>
+            <dt>评分 / Rating</dt><dd><span class="stars">★★★☆☆ (3/5)</span></dd>
+            <dt>地点 / Location</dt><dd>North Ryde, New South Wales, Australia</dd>
+            <dt>薪资 / Salary</dt><dd>Not disclosed / 未披露</dd>
+            <dt>来源 / Source</dt><dd>linkedin</dd>
+            <dt>发布日期 / Posted</dt><dd>2026-10-12</dd>
+            <dt>申请链接 / Apply</dt><dd><a href="https://au.linkedin.com/jobs/view/manager-electrophysiology-neurovascular-ep-nv-commercial-quality-anz-at-johnson-johnson-medtech-4498726597">https://au.linkedin.com/jobs/view/manager-electrophysiology-neurovascular-ep-nv-commercial-quality-anz-at-johnson-johnson-medtech-4498726597</a></dd>
+            <dt>Final score</dt><dd>48.1</dd>
+            <dt>优先级 / Priority</dt><dd>C</dd>
+            <dt>匹配原因 / Match reasons</dt>
+            <dd>
+              
+                <ul class="reasons"><li>Tier-1 target company</li><li>Located in Sydney / NSW (preferred region)</li></ul>
+              
+            </dd>
+            <dt>简历建议 / Resume tips</dt>
+            <dd>
+              
+                <ul class="tips"><li>Tailor the summary to senior food-quality leadership outcomes</li></ul>
+              
+            </dd>
+          </dl>
+        </article>
+      
+        
+        
+        <article class="card card--alert">
+          <h2>
+            Quality Manager | Medical Devices (Implants)
+            
+              <span class="badge badge--alert">C</span>
+            
+            <span class="badge badge--alert">强烈推荐 / Strong</span>
+          </h2>
+          <p class="company-line">Osseointegration International · Sydney, New South Wales, Australia</p>
+          <dl class="fields">
+            <dt>职位 / Title</dt><dd>Quality Manager | Medical Devices (Implants)</dd>
+            <dt>公司 / Company</dt><dd>Osseointegration International</dd>
+            <dt>评分 / Rating</dt><dd><span class="stars">★★★☆☆ (3/5)</span></dd>
+            <dt>地点 / Location</dt><dd>Sydney, New South Wales, Australia</dd>
+            <dt>薪资 / Salary</dt><dd>Not disclosed / 未披露</dd>
+            <dt>来源 / Source</dt><dd>linkedin</dd>
+            <dt>发布日期 / Posted</dt><dd>2026-10-11</dd>
+            <dt>申请链接 / Apply</dt><dd><a href="https://au.linkedin.com/jobs/view/quality-manager-medical-devices-implants-at-osseointegration-international-4487674510">https://au.linkedin.com/jobs/view/quality-manager-medical-devices-implants-at-osseointegration-international-4487674510</a></dd>
+            <dt>Final score</dt><dd>48.0</dd>
+            <dt>优先级 / Priority</dt><dd>C</dd>
+            <dt>匹配原因 / Match reasons</dt>
+            <dd>
+              
+                <ul class="reasons"><li>Tier-1 target company</li><li>Located in Sydney / NSW (preferred region)</li><li>Site leadership / quality systems ownership</li></ul>
+              
+            </dd>
+            <dt>简历建议 / Resume tips</dt>
+            <dd>
+              
+                <ul class="tips"><li>Tailor the summary to senior food-quality leadership outcomes</li></ul>
+              
+            </dd>
+          </dl>
+        </article>
+      
+        
+        
+        <article class="card card--alert">
+          <h2>
+            Food Safety Auditor
+            
+              <span class="badge badge--alert">C</span>
+            
+            <span class="badge badge--alert">强烈推荐 / Strong</span>
+          </h2>
+          <p class="company-line">Intertek SAI Global · Sydney, New South Wales, Australia</p>
+          <dl class="fields">
+            <dt>职位 / Title</dt><dd>Food Safety Auditor</dd>
+            <dt>公司 / Company</dt><dd>Intertek SAI Global</dd>
+            <dt>评分 / Rating</dt><dd><span class="stars">★★★☆☆ (3/5)</span></dd>
+            <dt>地点 / Location</dt><dd>Sydney, New South Wales, Australia</dd>
+            <dt>薪资 / Salary</dt><dd>Not disclosed / 未披露</dd>
+            <dt>来源 / Source</dt><dd>linkedin</dd>
+            <dt>发布日期 / Posted</dt><dd>2026-03-12</dd>
+            <dt>申请链接 / Apply</dt><dd><a href="https://au.linkedin.com/jobs/view/food-safety-auditor-at-intertek-sai-global-4497881666">https://au.linkedin.com/jobs/view/food-safety-auditor-at-intertek-sai-global-4497881666</a></dd>
+            <dt>Final score</dt><dd>47.9</dd>
+            <dt>优先级 / Priority</dt><dd>C</dd>
+            <dt>匹配原因 / Match reasons</dt>
+            <dd>
+              
+                <ul class="reasons"><li>Tier-1 target company</li><li>Located in Sydney / NSW (preferred region)</li><li>Food-safety certification scope (HACCP/FSSC/BRC/SQF)</li></ul>
+              
+            </dd>
+            <dt>简历建议 / Resume tips</dt>
+            <dd>
+              
+                <ul class="tips"><li>Lead with FSSC 22000, HACCP, audit readiness</li></ul>
+              
+            </dd>
+          </dl>
+        </article>
+      
+        
+        
+        <article class="card card--alert">
+          <h2>
+            Quality Compliance Coordinator (Contract)
+            
+              <span class="badge badge--alert">C</span>
+            
+            <span class="badge badge--alert">强烈推荐 / Strong</span>
+          </h2>
+          <p class="company-line">Nestle · Smithtown, Port Macquarie & Mid North Coast NSW</p>
+          <dl class="fields">
+            <dt>职位 / Title</dt><dd>Quality Compliance Coordinator (Contract)</dd>
+            <dt>公司 / Company</dt><dd>Nestle</dd>
+            <dt>评分 / Rating</dt><dd><span class="stars">★★★★★ (5/5)</span></dd>
+            <dt>地点 / Location</dt><dd>Smithtown, Port Macquarie & Mid North Coast NSW</dd>
+            <dt>薪资 / Salary</dt><dd>Not disclosed / 未披露</dd>
+            <dt>来源 / Source</dt><dd>seek</dd>
+            <dt>发布日期 / Posted</dt><dd>—</dd>
+            <dt>申请链接 / Apply</dt><dd><a href="https://www.seek.com.au/job/96130661">https://www.seek.com.au/job/96130661</a></dd>
+            <dt>Final score</dt><dd>47.7</dd>
+            <dt>优先级 / Priority</dt><dd>C</dd>
+            <dt>匹配原因 / Match reasons</dt>
+            <dd>
+              
+                <ul class="reasons"><li>Located in Sydney / NSW (preferred region)</li></ul>
+              
+            </dd>
+            <dt>简历建议 / Resume tips</dt>
+            <dd>
+              
+                <ul class="tips"><li>Foreground team leadership and site-level QA ownership</li><li>Surface regulatory/compliance and labelling experience</li></ul>
+              
+            </dd>
+          </dl>
+        </article>
+      
+        
+        
+        <article class="card card--alert">
+          <h2>
+            Quality Compliance Coordinator
+            
+              <span class="badge badge--alert">C</span>
+            
+            <span class="badge badge--alert">强烈推荐 / Strong</span>
+          </h2>
+          <p class="company-line">Nestlé · Rainbow Reach, New South Wales, Australia</p>
+          <dl class="fields">
+            <dt>职位 / Title</dt><dd>Quality Compliance Coordinator</dd>
+            <dt>公司 / Company</dt><dd>Nestlé</dd>
+            <dt>评分 / Rating</dt><dd><span class="stars">★★★☆☆ (3/5)</span></dd>
+            <dt>地点 / Location</dt><dd>Rainbow Reach, New South Wales, Australia</dd>
+            <dt>薪资 / Salary</dt><dd>Not disclosed / 未披露</dd>
+            <dt>来源 / Source</dt><dd>linkedin</dd>
+            <dt>发布日期 / Posted</dt><dd>2026-11-26</dd>
+            <dt>申请链接 / Apply</dt><dd><a href="https://au.linkedin.com/jobs/view/quality-compliance-coordinator-at-nestl%C3%A9-4495256626">https://au.linkedin.com/jobs/view/quality-compliance-coordinator-at-nestl%C3%A9-4495256626</a></dd>
+            <dt>Final score</dt><dd>47.5</dd>
+            <dt>优先级 / Priority</dt><dd>C</dd>
+            <dt>匹配原因 / Match reasons</dt>
+            <dd>
+              
+                <ul class="reasons"><li>Tier-1 target company</li><li>Located in Sydney / NSW (preferred region)</li></ul>
+              
+            </dd>
+            <dt>简历建议 / Resume tips</dt>
+            <dd>
+              
+                <ul class="tips"><li>Surface regulatory/compliance and labelling experience</li></ul>
+              
+            </dd>
+          </dl>
+        </article>
+      
+        
+        
+        <article class="card card--alert">
+          <h2>
+            Food Safety Team Leader (12month fixed-term) - Minto, South-West Sydney
+            
+              <span class="badge badge--alert">C</span>
+            
+            <span class="badge badge--alert">强烈推荐 / Strong</span>
+          </h2>
+          <p class="company-line">Redox Ltd · Minto, New South Wales, Australia</p>
+          <dl class="fields">
+            <dt>职位 / Title</dt><dd>Food Safety Team Leader (12month fixed-term) - Minto, South-West Sydney</dd>
+            <dt>公司 / Company</dt><dd>Redox Ltd</dd>
+            <dt>评分 / Rating</dt><dd><span class="stars">★★★☆☆ (3/5)</span></dd>
+            <dt>地点 / Location</dt><dd>Minto, New South Wales, Australia</dd>
+            <dt>薪资 / Salary</dt><dd>Not disclosed / 未披露</dd>
+            <dt>来源 / Source</dt><dd>linkedin</dd>
+            <dt>发布日期 / Posted</dt><dd>2026-09-29</dd>
+            <dt>申请链接 / Apply</dt><dd><a href="https://au.linkedin.com/jobs/view/food-safety-team-leader-12month-fixed-term-minto-south-west-sydney-at-redox-ltd-4471255756">https://au.linkedin.com/jobs/view/food-safety-team-leader-12month-fixed-term-minto-south-west-sydney-at-redox-ltd-4471255756</a></dd>
+            <dt>Final score</dt><dd>45.3</dd>
+            <dt>优先级 / Priority</dt><dd>C</dd>
+            <dt>匹配原因 / Match reasons</dt>
+            <dd>
+              
+                <ul class="reasons"><li>Tier-1 target company</li><li>Located in Sydney / NSW (preferred region)</li><li>Food-safety certification scope (HACCP/FSSC/BRC/SQF)</li></ul>
+              
+            </dd>
+            <dt>简历建议 / Resume tips</dt>
+            <dd>
+              
+                <ul class="tips"><li>Lead with FSSC 22000, HACCP, audit readiness</li></ul>
+              
+            </dd>
+          </dl>
+        </article>
+      
+        
+        
+        <article class="card card--alert">
+          <h2>
+            Quality Assurance Coordinator - Leeton
+            
+              <span class="badge badge--alert">C</span>
+            
+            <span class="badge badge--alert">强烈推荐 / Strong</span>
+          </h2>
+          <p class="company-line">SunRice Group · Leeton, New South Wales, Australia</p>
+          <dl class="fields">
+            <dt>职位 / Title</dt><dd>Quality Assurance Coordinator - Leeton</dd>
+            <dt>公司 / Company</dt><dd>SunRice Group</dd>
+            <dt>评分 / Rating</dt><dd><span class="stars">★★★★☆ (4/5)</span></dd>
+            <dt>地点 / Location</dt><dd>Leeton, New South Wales, Australia</dd>
+            <dt>薪资 / Salary</dt><dd>Not disclosed / 未披露</dd>
+            <dt>来源 / Source</dt><dd>linkedin</dd>
+            <dt>发布日期 / Posted</dt><dd>2026-11-28</dd>
+            <dt>申请链接 / Apply</dt><dd><a href="https://au.linkedin.com/jobs/view/quality-assurance-coordinator-leeton-at-sunrice-group-4471870079">https://au.linkedin.com/jobs/view/quality-assurance-coordinator-leeton-at-sunrice-group-4471870079</a></dd>
+            <dt>Final score</dt><dd>45.2</dd>
+            <dt>优先级 / Priority</dt><dd>C</dd>
+            <dt>匹配原因 / Match reasons</dt>
+            <dd>
+              
+                <ul class="reasons"><li>Tier-1 target company</li><li>Located in Sydney / NSW (preferred region)</li></ul>
+              
+            </dd>
+            <dt>简历建议 / Resume tips</dt>
+            <dd>
+              
+                <ul class="tips"><li>Tailor the summary to senior food-quality leadership outcomes</li></ul>
+              
+            </dd>
+          </dl>
+        </article>
+      
+        
+        
+        <article class="card card--alert">
+          <h2>
+            Quality Assurance Officer
+            
+              <span class="badge badge--alert">C</span>
+            
+            <span class="badge badge--alert">强烈推荐 / Strong</span>
+          </h2>
+          <p class="company-line">Bindaree Food Group · Cooma, New South Wales, Australia</p>
+          <dl class="fields">
+            <dt>职位 / Title</dt><dd>Quality Assurance Officer</dd>
+            <dt>公司 / Company</dt><dd>Bindaree Food Group</dd>
+            <dt>评分 / Rating</dt><dd><span class="stars">★★★☆☆ (3/5)</span></dd>
+            <dt>地点 / Location</dt><dd>Cooma, New South Wales, Australia</dd>
+            <dt>薪资 / Salary</dt><dd>Not disclosed / 未披露</dd>
+            <dt>来源 / Source</dt><dd>linkedin</dd>
+            <dt>发布日期 / Posted</dt><dd>2026-08-12</dd>
+            <dt>申请链接 / Apply</dt><dd><a href="https://au.linkedin.com/jobs/view/quality-assurance-officer-at-bindaree-food-group-4500042121">https://au.linkedin.com/jobs/view/quality-assurance-officer-at-bindaree-food-group-4500042121</a></dd>
+            <dt>Final score</dt><dd>45.1</dd>
+            <dt>优先级 / Priority</dt><dd>C</dd>
+            <dt>匹配原因 / Match reasons</dt>
+            <dd>
+              
+                <ul class="reasons"><li>Tier-1 target company</li><li>Located in Sydney / NSW (preferred region)</li></ul>
+              
+            </dd>
+            <dt>简历建议 / Resume tips</dt>
+            <dd>
+              
+                <ul class="tips"><li>Tailor the summary to senior food-quality leadership outcomes</li></ul>
+              
+            </dd>
+          </dl>
+        </article>
+      
+        
+        
+        <article class="card card--alert">
+          <h2>
+            Consumer Quality Co-ordinator
+            
+              <span class="badge badge--alert">C</span>
+            
+            <span class="badge badge--alert">强烈推荐 / Strong</span>
+          </h2>
+          <p class="company-line">Nestle · Smithtown, Port Macquarie & Mid North Coast NSW</p>
+          <dl class="fields">
+            <dt>职位 / Title</dt><dd>Consumer Quality Co-ordinator</dd>
+            <dt>公司 / Company</dt><dd>Nestle</dd>
+            <dt>评分 / Rating</dt><dd><span class="stars">★★★★★ (5/5)</span></dd>
+            <dt>地点 / Location</dt><dd>Smithtown, Port Macquarie & Mid North Coast NSW</dd>
+            <dt>薪资 / Salary</dt><dd>Not disclosed / 未披露</dd>
+            <dt>来源 / Source</dt><dd>seek</dd>
+            <dt>发布日期 / Posted</dt><dd>—</dd>
+            <dt>申请链接 / Apply</dt><dd><a href="https://www.seek.com.au/job/96129640">https://www.seek.com.au/job/96129640</a></dd>
+            <dt>Final score</dt><dd>42.8</dd>
+            <dt>优先级 / Priority</dt><dd>C</dd>
+            <dt>匹配原因 / Match reasons</dt>
+            <dd>
+              
+                <ul class="reasons"><li>Located in Sydney / NSW (preferred region)</li></ul>
+              
+            </dd>
+            <dt>简历建议 / Resume tips</dt>
+            <dd>
+              
+                <ul class="tips"><li>Foreground team leadership and site-level QA ownership</li></ul>
+              
+            </dd>
+          </dl>
+        </article>
+      
+        
+        
+        <article class="card card--alert">
+          <h2>
+            Quality Control Analyst
+            
+              <span class="badge badge--alert">C</span>
+            
+            <span class="badge badge--alert">强烈推荐 / Strong</span>
+          </h2>
+          <p class="company-line">Consulting Services · Coomba Park, New South Wales, Australia</p>
+          <dl class="fields">
+            <dt>职位 / Title</dt><dd>Quality Control Analyst</dd>
+            <dt>公司 / Company</dt><dd>Consulting Services</dd>
+            <dt>评分 / Rating</dt><dd><span class="stars">★★★☆☆ (3/5)</span></dd>
+            <dt>地点 / Location</dt><dd>Coomba Park, New South Wales, Australia</dd>
+            <dt>薪资 / Salary</dt><dd>Not disclosed / 未披露</dd>
+            <dt>来源 / Source</dt><dd>linkedin</dd>
+            <dt>发布日期 / Posted</dt><dd>2026-11-22</dd>
+            <dt>申请链接 / Apply</dt><dd><a href="https://au.linkedin.com/jobs/view/quality-control-analyst-at-consulting-services-4493115972">https://au.linkedin.com/jobs/view/quality-control-analyst-at-consulting-services-4493115972</a></dd>
+            <dt>Final score</dt><dd>41.5</dd>
+            <dt>优先级 / Priority</dt><dd>C</dd>
+            <dt>匹配原因 / Match reasons</dt>
+            <dd>
+              
+                <ul class="reasons"><li>Tier-1 target company</li><li>Located in Sydney / NSW (preferred region)</li></ul>
+              
+            </dd>
+            <dt>简历建议 / Resume tips</dt>
+            <dd>
+              
+                <ul class="tips"><li>Tailor the summary to senior food-quality leadership outcomes</li></ul>
+              
+            </dd>
+          </dl>
+        </article>
+      
+        
+        
+        <article class="card card--alert">
+          <h2>
+            Consumer Quality Co-ordinator
+            
+              <span class="badge badge--alert">C</span>
+            
+            <span class="badge badge--alert">强烈推荐 / Strong</span>
+          </h2>
+          <p class="company-line">Nestlé · Rainbow Reach, New South Wales, Australia</p>
+          <dl class="fields">
+            <dt>职位 / Title</dt><dd>Consumer Quality Co-ordinator</dd>
+            <dt>公司 / Company</dt><dd>Nestlé</dd>
+            <dt>评分 / Rating</dt><dd><span class="stars">★★★☆☆ (3/5)</span></dd>
+            <dt>地点 / Location</dt><dd>Rainbow Reach, New South Wales, Australia</dd>
+            <dt>薪资 / Salary</dt><dd>Not disclosed / 未披露</dd>
+            <dt>来源 / Source</dt><dd>linkedin</dd>
+            <dt>发布日期 / Posted</dt><dd>2026-11-26</dd>
+            <dt>申请链接 / Apply</dt><dd><a href="https://au.linkedin.com/jobs/view/consumer-quality-co-ordinator-at-nestl%C3%A9-4495226477">https://au.linkedin.com/jobs/view/consumer-quality-co-ordinator-at-nestl%C3%A9-4495226477</a></dd>
+            <dt>Final score</dt><dd>40.8</dd>
+            <dt>优先级 / Priority</dt><dd>C</dd>
+            <dt>匹配原因 / Match reasons</dt>
+            <dd>
+              
+                <ul class="reasons"><li>Tier-1 target company</li><li>Located in Sydney / NSW (preferred region)</li></ul>
+              
+            </dd>
+            <dt>简历建议 / Resume tips</dt>
+            <dd>
+              
+                <ul class="tips"><li>Tailor the summary to senior food-quality leadership outcomes</li></ul>
+              
+            </dd>
+          </dl>
+        </article>
+      
+        
+        
+        <article class="card card--alert">
+          <h2>
+            Quality Assurance Technologist
+            
+              <span class="badge badge--alert">C</span>
+            
+            <span class="badge badge--alert">强烈推荐 / Strong</span>
+          </h2>
+          <p class="company-line">KFC South Pacific (Yum! Brands Subsidiary) · Frenchs Forest, New South Wales, Australia</p>
+          <dl class="fields">
+            <dt>职位 / Title</dt><dd>Quality Assurance Technologist</dd>
+            <dt>公司 / Company</dt><dd>KFC South Pacific (Yum! Brands Subsidiary)</dd>
+            <dt>评分 / Rating</dt><dd><span class="stars">★★★☆☆ (3/5)</span></dd>
+            <dt>地点 / Location</dt><dd>Frenchs Forest, New South Wales, Australia</dd>
+            <dt>薪资 / Salary</dt><dd>Not disclosed / 未披露</dd>
+            <dt>来源 / Source</dt><dd>linkedin</dd>
+            <dt>发布日期 / Posted</dt><dd>2026-11-20</dd>
+            <dt>申请链接 / Apply</dt><dd><a href="https://au.linkedin.com/jobs/view/quality-assurance-technologist-at-kfc-south-pacific-yum%21-brands-subsidiary-4492564230">https://au.linkedin.com/jobs/view/quality-assurance-technologist-at-kfc-south-pacific-yum%21-brands-subsidiary-4492564230</a></dd>
+            <dt>Final score</dt><dd>39.9</dd>
+            <dt>优先级 / Priority</dt><dd>C</dd>
+            <dt>匹配原因 / Match reasons</dt>
+            <dd>
+              
+                <ul class="reasons"><li>Tier-1 target company</li><li>Located in Sydney / NSW (preferred region)</li></ul>
+              
+            </dd>
+            <dt>简历建议 / Resume tips</dt>
+            <dd>
+              
+                <ul class="tips"><li>Tailor the summary to senior food-quality leadership outcomes</li></ul>
+              
+            </dd>
+          </dl>
+        </article>
+      
+        
+        
+        <article class="card card--alert">
+          <h2>
+            Quality Supervisor - Systems
+            
+              <span class="badge badge--alert">C</span>
+            
+            <span class="badge badge--alert">强烈推荐 / Strong</span>
+          </h2>
+          <p class="company-line">Primo Foods · Greater Sydney Area</p>
+          <dl class="fields">
+            <dt>职位 / Title</dt><dd>Quality Supervisor - Systems</dd>
+            <dt>公司 / Company</dt><dd>Primo Foods</dd>
+            <dt>评分 / Rating</dt><dd><span class="stars">★★★★☆ (4/5)</span></dd>
+            <dt>地点 / Location</dt><dd>Greater Sydney Area</dd>
+            <dt>薪资 / Salary</dt><dd>Not disclosed / 未披露</dd>
+            <dt>来源 / Source</dt><dd>linkedin</dd>
+            <dt>发布日期 / Posted</dt><dd>2026-11-15</dd>
+            <dt>申请链接 / Apply</dt><dd><a href="https://au.linkedin.com/jobs/view/quality-supervisor-systems-at-primo-foods-4490252096">https://au.linkedin.com/jobs/view/quality-supervisor-systems-at-primo-foods-4490252096</a></dd>
+            <dt>Final score</dt><dd>39.7</dd>
+            <dt>优先级 / Priority</dt><dd>C</dd>
+            <dt>匹配原因 / Match reasons</dt>
+            <dd>
+              
+                <ul class="reasons"><li>Tier-1 target company</li><li>Located in Sydney / NSW (preferred region)</li></ul>
+              
+            </dd>
+            <dt>简历建议 / Resume tips</dt>
+            <dd>
+              
+                <ul class="tips"><li>Tailor the summary to senior food-quality leadership outcomes</li></ul>
+              
+            </dd>
+          </dl>
+        </article>
+      
+        
+        
+        <article class="card card--alert">
+          <h2>
+            Graduate Quality Engineer
+            
+              <span class="badge badge--alert">C</span>
+            
+            <span class="badge badge--alert">强烈推荐 / Strong</span>
+          </h2>
+          <p class="company-line">Dematic · Belrose, New South Wales, Australia</p>
+          <dl class="fields">
+            <dt>职位 / Title</dt><dd>Graduate Quality Engineer</dd>
+            <dt>公司 / Company</dt><dd>Dematic</dd>
+            <dt>评分 / Rating</dt><dd><span class="stars">★★★☆☆ (3/5)</span></dd>
+            <dt>地点 / Location</dt><dd>Belrose, New South Wales, Australia</dd>
+            <dt>薪资 / Salary</dt><dd>Not disclosed / 未披露</dd>
+            <dt>来源 / Source</dt><dd>linkedin</dd>
+            <dt>发布日期 / Posted</dt><dd>2026-09-12</dd>
+            <dt>申请链接 / Apply</dt><dd><a href="https://au.linkedin.com/jobs/view/graduate-quality-engineer-at-dematic-4490449408">https://au.linkedin.com/jobs/view/graduate-quality-engineer-at-dematic-4490449408</a></dd>
+            <dt>Final score</dt><dd>38.7</dd>
+            <dt>优先级 / Priority</dt><dd>C</dd>
+            <dt>匹配原因 / Match reasons</dt>
+            <dd>
+              
+                <ul class="reasons"><li>Tier-1 target company</li><li>Located in Sydney / NSW (preferred region)</li></ul>
+              
+            </dd>
+            <dt>简历建议 / Resume tips</dt>
+            <dd>
+              
+                <ul class="tips"><li>Tailor the summary to senior food-quality leadership outcomes</li></ul>
+              
+            </dd>
+          </dl>
+        </article>
+      
+      </section>
+    
+
+    <footer>Job Monitor · 2026-12-15 14:55</footer>
+  </div>
+  <script>
+    (function () {
+      var buttons = document.querySelectorAll(".tab-btn");
+      function activate(targetId) {
+        var i;
+        for (i = 0; i < buttons.length; i++) {
+          var btn = buttons[i];
+          var isTarget = btn.getAttribute("data-tab-target") === targetId;
+          btn.classList.toggle("is-active", isTarget);
+          btn.setAttribute("aria-selected", isTarget ? "true" : "false");
+        }
+        var panels = document.querySelectorAll(".tab-panel");
+        for (i = 0; i < panels.length; i++) {
+          panels[i].classList.toggle("is-active", panels[i].id === targetId);
+        }
+      }
+      for (var i = 0; i < buttons.length; i++) {
+        buttons[i].addEventListener("click", function () {
+          activate(this.getAttribute("data-tab-target"));
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
